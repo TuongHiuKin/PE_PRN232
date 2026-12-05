@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "D:\\School\\PRN232\\PE\\Fall26_PRN232_3W_ASM01_KienTH\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9ACCACE7-CA41-4C27-BDA1-F8FF17F426F5}|SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj|d:\\school\\prn232\\pe\\fall26_prn232_3w_asm01_kienth\\scms.webmvcapp.kienth\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9ACCACE7-CA41-4C27-BDA1-F8FF17F426F5}|SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj|solutionrelative:scms.webmvcapp.kienth\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{86DE3A10-A202-91DC-3543-E8D37E682AB0}|topic.WenAPI.KienTH\\SCMS.WenAPI.KienTH.csproj|d:\\school\\prn232\\pe\\fall26_prn232_3w_asm01_kienth\\topic.wenapi.kienth\\controllers\\membersubscriptionkienthse193042controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{86DE3A10-A202-91DC-3543-E8D37E682AB0}|topic.WenAPI.KienTH\\SCMS.WenAPI.KienTH.csproj|solutionrelative:topic.wenapi.kienth\\controllers\\membersubscriptionkienthse193042controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9ACCACE7-CA41-4C27-BDA1-F8FF17F426F5}|SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj|d:\\school\\prn232\\pe\\fall26_prn232_3w_asm01_kienth\\scms.webmvcapp.kienth\\controllers\\membersubscriptionkienthse193042controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9ACCACE7-CA41-4C27-BDA1-F8FF17F426F5}|SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj|solutionrelative:scms.webmvcapp.kienth\\controllers\\membersubscriptionkienthse193042controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9ACCACE7-CA41-4C27-BDA1-F8FF17F426F5}|SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj|d:\\school\\prn232\\pe\\fall26_prn232_3w_asm01_kienth\\scms.webmvcapp.kienth\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9ACCACE7-CA41-4C27-BDA1-F8FF17F426F5}|SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj|solutionrelative:scms.webmvcapp.kienth\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9ACCACE7-CA41-4C27-BDA1-F8FF17F426F5}|SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj|d:\\school\\prn232\\pe\\fall26_prn232_3w_asm01_kienth\\scms.webmvcapp.kienth\\views\\membersubscriptionkienthse193042\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -27,6 +31,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "MemberSubscriptionKienThse193042Controller.cs",
+              "DocumentMoniker": "D:\\School\\PRN232\\PE\\Fall26_PRN232_3W_ASM01_KienTH\\topic.WenAPI.KienTH\\Controllers\\MemberSubscriptionKienThse193042Controller.cs",
+              "RelativeDocumentMoniker": "topic.WenAPI.KienTH\\Controllers\\MemberSubscriptionKienThse193042Controller.cs",
+              "ToolTip": "D:\\School\\PRN232\\PE\\Fall26_PRN232_3W_ASM01_KienTH\\topic.WenAPI.KienTH\\Controllers\\MemberSubscriptionKienThse193042Controller.cs*",
+              "RelativeToolTip": "topic.WenAPI.KienTH\\Controllers\\MemberSubscriptionKienThse193042Controller.cs*",
+              "ViewState": "AgIAAG0AAAAAAAAAAAA4wIgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T07:27:54.907Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\School\\PRN232\\PE\\Fall26_PRN232_3W_ASM01_KienTH\\SCMS.WebMVCApp.KienTH\\Program.cs",
               "RelativeDocumentMoniker": "SCMS.WebMVCApp.KienTH\\Program.cs",
@@ -34,12 +51,11 @@
               "RelativeToolTip": "SCMS.WebMVCApp.KienTH\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T09:37:28.329Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T09:37:28.329Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Create.cshtml",
               "DocumentMoniker": "D:\\School\\PRN232\\PE\\Fall26_PRN232_3W_ASM01_KienTH\\SCMS.WebMVCApp.KienTH\\Views\\MemberSubscriptionKienThse193042\\Create.cshtml",
               "RelativeDocumentMoniker": "SCMS.WebMVCApp.KienTH\\Views\\MemberSubscriptionKienThse193042\\Create.cshtml",
@@ -47,8 +63,7 @@
               "RelativeToolTip": "SCMS.WebMVCApp.KienTH\\Views\\MemberSubscriptionKienThse193042\\Create.cshtml",
               "ViewState": "AgIAAD8AAAAAAAAAAAAAAFUAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-04T08:32:36.101Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T08:32:36.101Z"
             },
             {
               "$type": "Document",
@@ -58,7 +73,7 @@
               "RelativeDocumentMoniker": "SCMS.WebMVCApp.KienTH\\Controllers\\MemberSubscriptionKienThse193042Controller.cs",
               "ToolTip": "D:\\School\\PRN232\\PE\\Fall26_PRN232_3W_ASM01_KienTH\\SCMS.WebMVCApp.KienTH\\Controllers\\MemberSubscriptionKienThse193042Controller.cs",
               "RelativeToolTip": "SCMS.WebMVCApp.KienTH\\Controllers\\MemberSubscriptionKienThse193042Controller.cs",
-              "ViewState": "AgIAADkAAAAAAAAAAAAowIYAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAgwLUAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T10:06:00.071Z",
               "EditorCaption": ""
