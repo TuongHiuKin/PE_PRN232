@@ -1,0 +1,209 @@
+[
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "GetMemberSubscriptionKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SCMS.WenAPI.KienTH.Models.MemberSubscriptionKienThse193042, SCMS.WenAPI.KienTH, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "PostMemberSubscriptionKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "membersubscriptionkienthse193042",
+        "Type": "SCMS.WenAPI.KienTH.Models.MemberSubscriptionKienThse193042",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SCMS.WenAPI.KienTH.Models.MemberSubscriptionKienThse193042",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "GetMemberSubscriptionKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042/{membersubscriptionkienthse193042id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "membersubscriptionkienthse193042id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SCMS.WenAPI.KienTH.Models.MemberSubscriptionKienThse193042",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "PutMemberSubscriptionKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042/{membersubscriptionkienthse193042id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "membersubscriptionkienthse193042id",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      },
+      {
+        "Name": "membersubscriptionkienthse193042",
+        "Type": "SCMS.WenAPI.KienTH.Models.MemberSubscriptionKienThse193042",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "DeleteMemberSubscriptionKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042/{membersubscriptionkienthse193042id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "membersubscriptionkienthse193042id",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "GetMemberSubscriptionKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042/filter/{code}/{amount}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "code",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "amount",
+        "Type": "System.Decimal",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SCMS.WenAPI.KienTH.Models.MemberSubscriptionKienThse193042, SCMS.WenAPI.KienTH, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "GetMembershipPackageKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042/MembershipPackageKienThse193042s",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SCMS.WenAPI.KienTH.Models.MembershipPackageKienThse193042, SCMS.WenAPI.KienTH, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MemberSubscriptionKienThse193042Controller",
+    "Method": "SearchMemberSubscriptionKienThse193042",
+    "RelativePath": "api/MemberSubscriptionKienThse193042/search",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "search",
+        "Type": "SearchRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SCMS.WenAPI.KienTH.Models.MemberSubscriptionKienThse193042, SCMS.WenAPI.KienTH, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SCMS.WenAPI.KienTH.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SCMS.WenAPI.KienTH.WeatherForecast, SCMS.WenAPI.KienTH, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]
