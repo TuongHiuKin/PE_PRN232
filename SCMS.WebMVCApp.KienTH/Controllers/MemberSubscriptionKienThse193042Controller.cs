@@ -277,37 +277,58 @@ namespace SCMS.WebMVCApp.KienTH.Controllers
         }
 
         //// GET: MEMBERSUBSCRIPTIONKIENTHSE193042S/Delete/5
-        //public async Task<IActionResult> Delete(int? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return NotFound();
-        //    }
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
 
-        //    var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s
-        //        .FirstOrDefaultAsync(m => m.MemberSubscriptionKienThse193042id == id);
-        //    if (membersubscriptionkienthse193042 == null)
-        //    {
-        //        return NotFound();
-        //    }
+            //var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s
+            //    .FirstOrDefaultAsync(m => m.MemberSubscriptionKienThse193042id == id);
 
-        //    return View(membersubscriptionkienthse193042);
-        //}
+            var membersubscriptionkienthse193042 = new MemberSubscriptionKienThse193042();
+
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/" + id.ToString()))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    //var memberSubscriptionKienThse193042 = JsonConvert.DeserializeObject<List<MemberSubscriptionKienThse193042>>(apiResponse);
+                    membersubscriptionkienthse193042 = JsonSerializer.Deserialize<MemberSubscriptionKienThse193042>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    //return View(membersubscriptionkienthse193042);
+                }
+            }
+
+            //var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s
+            //    .FirstOrDefaultAsync(m => m.MemberSubscriptionKienThse193042id == id);
+            if (membersubscriptionkienthse193042 == null)
+            {
+                return NotFound();
+            }
+
+            return View(membersubscriptionkienthse193042);
+        }
 
         //// POST: MEMBERSUBSCRIPTIONKIENTHSE193042S/Delete/5
-        //[HttpPost, ActionName("Delete")]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> DeleteConfirmed(int? id)
-        //{
-        //    var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s.FindAsync(id);
-        //    if (membersubscriptionkienthse193042 != null)
-        //    {
-        //        _context.MemberSubscriptionKienThse193042s.Remove(membersubscriptionkienthse193042);
-        //    }
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int? id)
+        {
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.DeleteAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/" + id.ToString()))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                }
+            }
 
-        //    await _context.SaveChangesAsync();
-        //    return RedirectToAction(nameof(Index));
-        //}
+            return RedirectToAction(nameof(Index));
+        }
 
         //private bool MemberSubscriptionKienThse193042Exists(int? id)
         //{
