@@ -125,6 +125,7 @@ namespace SCMS.WebMVCApp.KienTH.Controllers
 
                 using (var httpClient = new HttpClient())
                 {
+                    // POST = thêm mới
                     using (var response = await httpClient.PostAsJsonAsync(WEB_API_URL + "MemberSubscriptionKienThse193042", item))
                     {
                         if (response.IsSuccessStatusCode)
@@ -132,22 +133,24 @@ namespace SCMS.WebMVCApp.KienTH.Controllers
                             return RedirectToAction(nameof(Index));
                         }
 
-                       
                         string error = await response.Content.ReadAsStringAsync();
                         ModelState.AddModelError("", "Lưu thất bại: " + (int)response.StatusCode + " " + error);
                     }
                 }
             }
 
-          
+            // Nạp lại dropdown gói tập (giống GET Create)
             using (var httpClient = new HttpClient())
             {
                 using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/MembershipPackageKienThse193042s"))
                 {
                     string apiResponse = await response.Content.ReadAsStringAsync();
-                    var packages = JsonSerializer.Deserialize<List<MembershipPackageKienThse193042>>(apiResponse,
-                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                    ViewData["PackageName"] = new SelectList(packages, "MembershipPackageKienThse193042id", "PackageName", item.MembershipPackageKienThse193042id);
+                    var membershipPackageKienThse193042 = JsonSerializer.Deserialize<List<MembershipPackageKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    ViewData["PackageName"] = new SelectList(membershipPackageKienThse193042, "MembershipPackageKienThse193042id", "PackageName", item.MembershipPackageKienThse193042id);
                 }
             }
 
@@ -173,56 +176,105 @@ namespace SCMS.WebMVCApp.KienTH.Controllers
         //    return View(membersubscriptionkienthse193042);
         //}
 
-        //// GET: MEMBERSUBSCRIPTIONKIENTHSE193042S/Edit/5
-        //public async Task<IActionResult> Edit(int? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return NotFound();
-        //    }
+        // GET: MemberSubscriptionKienThse193042/Edit/5
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
 
-        //    var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s.FindAsync(id);
-        //    if (membersubscriptionkienthse193042 == null)
-        //    {
-        //        return NotFound();
-        //    }
-        //    return View(membersubscriptionkienthse193042);
-        //}
+            MemberSubscriptionKienThse193042? item = null;
 
-        //// POST: MEMBERSUBSCRIPTIONKIENTHSE193042S/Edit/5
-        //// To protect from overposting attacks, enable the specific properties you want to bind to.
-        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Edit(int? id, [Bind("MemberSubscriptionKienThse193042id,MemberName,PackageType,TrainingGoal,PricePaid,SubscriptionCode,Description,ImageUrl,BenefitInfo,Status,RegisteredDate,UpdateAt,MembershipPackageKienThse193042id,IsActive,MembershipPackageKienThse193042")] MemberSubscriptionKienThse193042 membersubscriptionkienthse193042)
-        //{
-        //    if (id != membersubscriptionkienthse193042.MemberSubscriptionKienThse193042id)
-        //    {
-        //        return NotFound();
-        //    }
+            using (var httpClient = new HttpClient())
+            {
+                // 1) Lấy 1 bản ghi theo id (giống Details)
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/" + id.ToString()))
+                {
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        return NotFound();
+                    }
 
-        //    if (ModelState.IsValid)
-        //    {
-        //        try
-        //        {
-        //            _context.Update(membersubscriptionkienthse193042);
-        //            await _context.SaveChangesAsync();
-        //        }
-        //        catch (DbUpdateConcurrencyException)
-        //        {
-        //            if (!MemberSubscriptionKienThse193042Exists(membersubscriptionkienthse193042.MemberSubscriptionKienThse193042id))
-        //            {
-        //                return NotFound();
-        //            }
-        //            else
-        //            {
-        //                throw;
-        //            }
-        //        }
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    return View(membersubscriptionkienthse193042);
-        //}
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    item = JsonSerializer.Deserialize<MemberSubscriptionKienThse193042>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                }
+            }
+
+            if (item == null)
+            {
+                return NotFound();
+            }
+
+            // Nạp lại dropdown gói tập (giống GET Create)
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/MembershipPackageKienThse193042s"))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    var membershipPackageKienThse193042 = JsonSerializer.Deserialize<List<MembershipPackageKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    ViewData["PackageName"] = new SelectList(membershipPackageKienThse193042, "MembershipPackageKienThse193042id", "PackageName", item.MembershipPackageKienThse193042id);
+                }
+            }
+
+            return View(item);
+        }
+
+        // POST: MemberSubscriptionKienThse193042/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int? id, MemberSubscriptionKienThse193042 item)
+        {
+            if (id != item.MemberSubscriptionKienThse193042id)
+            {
+                return NotFound();
+            }
+
+            if (ModelState.IsValid)
+            {
+                item.UpdateAt = DateTime.Now;
+
+                using (var httpClient = new HttpClient())
+                {
+                    // PUT = cập nhật (api/MemberSubscriptionKienThse193042/{id})
+                    using (var response = await httpClient.PutAsJsonAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/" + id.ToString(), item))
+                    {
+                        if (response.IsSuccessStatusCode)
+                        {
+                            return RedirectToAction(nameof(Index));
+                        }
+
+                        string error = await response.Content.ReadAsStringAsync();
+                        ModelState.AddModelError("", "Lưu thất bại: " + (int)response.StatusCode + " " + error);
+                    }
+                }
+            }
+
+            // Nạp lại dropdown gói tập (giống GET Create)
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/MembershipPackageKienThse193042s"))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    var membershipPackageKienThse193042 = JsonSerializer.Deserialize<List<MembershipPackageKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    ViewData["PackageName"] = new SelectList(membershipPackageKienThse193042, "MembershipPackageKienThse193042id", "PackageName", item.MembershipPackageKienThse193042id);
+                }
+            }
+
+            return View(item);
+        }
 
         //// GET: MEMBERSUBSCRIPTIONKIENTHSE193042S/Delete/5
         //public async Task<IActionResult> Delete(int? id)
