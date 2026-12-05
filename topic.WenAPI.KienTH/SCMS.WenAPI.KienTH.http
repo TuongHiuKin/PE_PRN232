@@ -1,0 +1,6 @@
+@topic.WenAPI.KienTH_HostAddress = http://localhost:5028
+
+GET {{topic.WenAPI.KienTH_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

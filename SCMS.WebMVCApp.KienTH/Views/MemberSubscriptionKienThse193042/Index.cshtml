@@ -1,0 +1,118 @@
+@model IEnumerable<SCMS.WebMVCApp.KienTH.Models.MemberSubscriptionKienThse193042>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PackageType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TrainingGoal)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PricePaid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SubscriptionCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ImageUrl)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BenefitInfo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegisteredDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpdateAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MembershipPackageKienThse193042id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MembershipPackageKienThse193042)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.MemberName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PackageType)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TrainingGoal)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PricePaid)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.SubscriptionCode)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ImageUrl)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.BenefitInfo)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.RegisteredDate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.UpdateAt)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MembershipPackageKienThse193042id)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsActive)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MembershipPackageKienThse193042)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MemberSubscriptionKienThse193042id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.MemberSubscriptionKienThse193042id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.MemberSubscriptionKienThse193042id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

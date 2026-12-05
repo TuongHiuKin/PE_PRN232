@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "SCMS.WebMVCApp.KienTH\\SCMS.WebMVCApp.KienTH.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "topic.WenAPI.KienTH\\SCMS.WenAPI.KienTH.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,265 @@
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.Json;
+using SCMS.WebMVCApp.KienTH.Models;
+using System.Net.Http.Json;
+using System.Text.Json;
+
+namespace SCMS.WebMVCApp.KienTH.Controllers
+{
+    public class MemberSubscriptionKienThse193042Controller : Controller
+    {
+
+        private string WEB_API_URL = string.Empty;
+
+        //public MemberSubscriptionKienThse193042Controller(FitnessCenterKienThse193042dbContext context)
+        //{
+        //    _context = context;
+        //}
+
+        public MemberSubscriptionKienThse193042Controller(IConfiguration configuration) => WEB_API_URL = configuration.GetValue<String>("WebApiUrl");
+
+        //// GET: MEMBERSUBSCRIPTIONKIENTHSE193042S
+        //public async Task<IActionResult> Index()    
+        //{
+        //    return View(await _context.MemberSubscriptionKienThse193042s.ToListAsync());
+        //}
+        public async Task<IActionResult> Index()
+        {
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042"))
+                {           
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    //var memberSubscriptionKienThse193042 = JsonConvert.DeserializeObject<List<MemberSubscriptionKienThse193042>>(apiResponse);
+                    var memberSubscriptionKienThse193042 = JsonSerializer.Deserialize<List<MemberSubscriptionKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions { 
+                            PropertyNameCaseInsensitive = true 
+                        });
+                    return View(memberSubscriptionKienThse193042);
+                }
+            }
+        }
+
+
+        // GET: MEMBERSUBSCRIPTIONKIENTHSE193042S/Details/5
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var membersubscriptionkienthse193042 = new MemberSubscriptionKienThse193042();
+
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/" + id.ToString()))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    //var memberSubscriptionKienThse193042 = JsonConvert.DeserializeObject<List<MemberSubscriptionKienThse193042>>(apiResponse);
+                    membersubscriptionkienthse193042 = JsonSerializer.Deserialize<MemberSubscriptionKienThse193042>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    //return View(membersubscriptionkienthse193042);
+                }
+            }
+
+            //var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s
+            //    .FirstOrDefaultAsync(m => m.MemberSubscriptionKienThse193042id == id);
+            if (membersubscriptionkienthse193042 == null)
+            {
+                return NotFound();
+            }
+
+            return View(membersubscriptionkienthse193042);
+        }
+
+        //GET: MEMBERSUBSCRIPTIONKIENTHSE193042S/Create
+        public async Task<IActionResult> Create()
+        {
+            List<MembershipPackageKienThse193042>? membershipPackageKienThse193042 = null;
+
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/MembershipPackageKienThse193042s"))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    //var memberSubscriptionKienThse193042 = JsonConvert.DeserializeObject<List<MemberSubscriptionKienThse193042>>(apiResponse);
+                    membershipPackageKienThse193042 = JsonSerializer.Deserialize<List<MembershipPackageKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    ViewData["PackageName"] = new SelectList(membershipPackageKienThse193042, "MembershipPackageKienThse193042id", "PackageName");
+                }
+            }
+
+            var item = new MemberSubscriptionKienThse193042
+            {
+                SubscriptionCode = "SUB" + DateTime.Now.ToString("yyyyMMddHHmmss"), // mã tự sinh, không trùng
+                RegisteredDate = DateTime.Now,
+                UpdateAt = DateTime.Now,
+                Status = 1,
+                IsActive = true,
+                MembershipPackageKienThse193042id = membershipPackageKienThse193042?.FirstOrDefault()?.MembershipPackageKienThse193042id
+
+            };
+
+            return View(item);
+
+        }
+
+        // POST: MemberSubscriptionKienThse193042/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(MemberSubscriptionKienThse193042 item)
+        {
+            if (ModelState.IsValid)
+            {
+                item.UpdateAt = DateTime.Now;
+
+                using (var httpClient = new HttpClient())
+                {
+                    using (var response = await httpClient.PostAsJsonAsync(WEB_API_URL + "MemberSubscriptionKienThse193042", item))
+                    {
+                        if (response.IsSuccessStatusCode)
+                        {
+                            return RedirectToAction(nameof(Index));
+                        }
+
+                       
+                        string error = await response.Content.ReadAsStringAsync();
+                        ModelState.AddModelError("", "Lưu thất bại: " + (int)response.StatusCode + " " + error);
+                    }
+                }
+            }
+
+          
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/MembershipPackageKienThse193042s"))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    var packages = JsonSerializer.Deserialize<List<MembershipPackageKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                    ViewData["PackageName"] = new SelectList(packages, "MembershipPackageKienThse193042id", "PackageName", item.MembershipPackageKienThse193042id);
+                }
+            }
+
+            return View(item);
+        }
+
+
+
+
+        //// POST: MEMBERSUBSCRIPTIONKIENTHSE193042S/Create
+        //// To protect from overposting attacks, enable the specific properties you want to bind to.
+        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Create([Bind("MemberSubscriptionKienThse193042id,MemberName,PackageType,TrainingGoal,PricePaid,SubscriptionCode,Description,ImageUrl,BenefitInfo,Status,RegisteredDate,UpdateAt,MembershipPackageKienThse193042id,IsActive,MembershipPackageKienThse193042")] MemberSubscriptionKienThse193042 membersubscriptionkienthse193042)
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+        //        _context.Add(membersubscriptionkienthse193042);
+        //        await _context.SaveChangesAsync();
+        //        return RedirectToAction(nameof(Index));
+        //    }
+        //    return View(membersubscriptionkienthse193042);
+        //}
+
+        //// GET: MEMBERSUBSCRIPTIONKIENTHSE193042S/Edit/5
+        //public async Task<IActionResult> Edit(int? id)
+        //{
+        //    if (id == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s.FindAsync(id);
+        //    if (membersubscriptionkienthse193042 == null)
+        //    {
+        //        return NotFound();
+        //    }
+        //    return View(membersubscriptionkienthse193042);
+        //}
+
+        //// POST: MEMBERSUBSCRIPTIONKIENTHSE193042S/Edit/5
+        //// To protect from overposting attacks, enable the specific properties you want to bind to.
+        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Edit(int? id, [Bind("MemberSubscriptionKienThse193042id,MemberName,PackageType,TrainingGoal,PricePaid,SubscriptionCode,Description,ImageUrl,BenefitInfo,Status,RegisteredDate,UpdateAt,MembershipPackageKienThse193042id,IsActive,MembershipPackageKienThse193042")] MemberSubscriptionKienThse193042 membersubscriptionkienthse193042)
+        //{
+        //    if (id != membersubscriptionkienthse193042.MemberSubscriptionKienThse193042id)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    if (ModelState.IsValid)
+        //    {
+        //        try
+        //        {
+        //            _context.Update(membersubscriptionkienthse193042);
+        //            await _context.SaveChangesAsync();
+        //        }
+        //        catch (DbUpdateConcurrencyException)
+        //        {
+        //            if (!MemberSubscriptionKienThse193042Exists(membersubscriptionkienthse193042.MemberSubscriptionKienThse193042id))
+        //            {
+        //                return NotFound();
+        //            }
+        //            else
+        //            {
+        //                throw;
+        //            }
+        //        }
+        //        return RedirectToAction(nameof(Index));
+        //    }
+        //    return View(membersubscriptionkienthse193042);
+        //}
+
+        //// GET: MEMBERSUBSCRIPTIONKIENTHSE193042S/Delete/5
+        //public async Task<IActionResult> Delete(int? id)
+        //{
+        //    if (id == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s
+        //        .FirstOrDefaultAsync(m => m.MemberSubscriptionKienThse193042id == id);
+        //    if (membersubscriptionkienthse193042 == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    return View(membersubscriptionkienthse193042);
+        //}
+
+        //// POST: MEMBERSUBSCRIPTIONKIENTHSE193042S/Delete/5
+        //[HttpPost, ActionName("Delete")]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> DeleteConfirmed(int? id)
+        //{
+        //    var membersubscriptionkienthse193042 = await _context.MemberSubscriptionKienThse193042s.FindAsync(id);
+        //    if (membersubscriptionkienthse193042 != null)
+        //    {
+        //        _context.MemberSubscriptionKienThse193042s.Remove(membersubscriptionkienthse193042);
+        //    }
+
+        //    await _context.SaveChangesAsync();
+        //    return RedirectToAction(nameof(Index));
+        //}
+
+        //private bool MemberSubscriptionKienThse193042Exists(int? id)
+        //{
+        //    return _context.MemberSubscriptionKienThse193042s.Any(e => e.MemberSubscriptionKienThse193042id == id);
+        //}
+    }
+}

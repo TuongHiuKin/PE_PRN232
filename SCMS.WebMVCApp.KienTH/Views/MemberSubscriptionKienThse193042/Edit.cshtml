@@ -1,0 +1,99 @@
+@model SCMS.WebMVCApp.KienTH.Models.MemberSubscriptionKienThse193042
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>MemberSubscriptionKienThse193042</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MemberSubscriptionKienThse193042id" />
+            <div class="form-group">
+                <label asp-for="MemberName" class="control-label"></label>
+                <input asp-for="MemberName" class="form-control" />
+                <span asp-validation-for="MemberName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PackageType" class="control-label"></label>
+                <input asp-for="PackageType" class="form-control" />
+                <span asp-validation-for="PackageType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TrainingGoal" class="control-label"></label>
+                <input asp-for="TrainingGoal" class="form-control" />
+                <span asp-validation-for="TrainingGoal" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PricePaid" class="control-label"></label>
+                <input asp-for="PricePaid" class="form-control" />
+                <span asp-validation-for="PricePaid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubscriptionCode" class="control-label"></label>
+                <input asp-for="SubscriptionCode" class="form-control" />
+                <span asp-validation-for="SubscriptionCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ImageUrl" class="control-label"></label>
+                <input asp-for="ImageUrl" class="form-control" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BenefitInfo" class="control-label"></label>
+                <input asp-for="BenefitInfo" class="form-control" />
+                <span asp-validation-for="BenefitInfo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RegisteredDate" class="control-label"></label>
+                <input asp-for="RegisteredDate" class="form-control" />
+                <span asp-validation-for="RegisteredDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UpdateAt" class="control-label"></label>
+                <input asp-for="UpdateAt" class="form-control" />
+                <span asp-validation-for="UpdateAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MembershipPackageKienThse193042id" class="control-label"></label>
+                <input asp-for="MembershipPackageKienThse193042id" class="form-control" />
+                <span asp-validation-for="MembershipPackageKienThse193042id" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IsActive" class="control-label"></label>
+                <input asp-for="IsActive" class="form-check-input" />
+                <span asp-validation-for="IsActive" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MembershipPackageKienThse193042" class="control-label"></label>
+                <input asp-for="MembershipPackageKienThse193042" class="form-control" />
+                <span asp-validation-for="MembershipPackageKienThse193042" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

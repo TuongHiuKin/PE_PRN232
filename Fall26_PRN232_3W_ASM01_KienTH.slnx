@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SCMS.WebMVCApp.KienTH/SCMS.WebMVCApp.KienTH.csproj" Id="9accace7-ca41-4c27-bda1-f8ff17f426f5" />
+  <Project Path="topic.WenAPI.KienTH/SCMS.WenAPI.KienTH.csproj" />
+</Solution>
