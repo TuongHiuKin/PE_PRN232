@@ -146,3 +146,8 @@ D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\obj\Debug\
 D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\obj\Debug\net8.0\SCMS.WenAPI.KienTH.pdb
 D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\obj\Debug\net8.0\SCMS.WenAPI.KienTH.genruntimeconfig.cache
 D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\obj\Debug\net8.0\ref\SCMS.WenAPI.KienTH.dll
+D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\bin\Debug\net8.0\Microsoft.AspNetCore.OData.dll
+D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\bin\Debug\net8.0\Microsoft.OData.Core.dll
+D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\bin\Debug\net8.0\Microsoft.OData.Edm.dll
+D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\bin\Debug\net8.0\Microsoft.OData.ModelBuilder.dll
+D:\School\PRN232\PE\Fall26_PRN232_3W_ASM01_KienTH\topic.WenAPI.KienTH\bin\Debug\net8.0\Microsoft.Spatial.dll

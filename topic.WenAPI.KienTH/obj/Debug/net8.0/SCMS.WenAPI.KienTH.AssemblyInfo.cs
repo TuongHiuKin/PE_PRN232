@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SCMS.WenAPI.KienTH")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc00feccfb977dcd9661e40a91cb0d8a52d5c7b0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cba9495bedb5b9ab05cfde1afe0fefd35146b689")]
 [assembly: System.Reflection.AssemblyProductAttribute("SCMS.WenAPI.KienTH")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SCMS.WenAPI.KienTH")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
