@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OData.Query;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Identity.Client;
 using SCMS.WenAPI.KienTH.Models;
@@ -15,6 +16,7 @@ public class MemberSubscriptionKienThse193042Controller : ControllerBase
 
     // GET: api/MemberSubscriptionKienThse193042
     [HttpGet]
+    [EnableQuery]
     public async Task<ActionResult<IEnumerable<MemberSubscriptionKienThse193042>>> GetMemberSubscriptionKienThse193042()
     {
         return await _context.MemberSubscriptionKienThse193042s.ToListAsync();
@@ -125,6 +127,16 @@ public class MemberSubscriptionKienThse193042Controller : ControllerBase
             .Where(t => (string.IsNullOrEmpty(search.Code) || t.SubscriptionCode.Contains(search.Code))&& (search.Amount == null || search.Amount == 0 || t.PricePaid == search.Amount)
 
             ).ToListAsync();
+    }
+
+    // GET: api/MemberSubscriptionKienThse193042/filter-by-package/2
+    // Filter theo goi tap (dung cho dropdown)
+    [HttpGet("filter-by-package/{packageId}")]
+    public async Task<ActionResult<IEnumerable<MemberSubscriptionKienThse193042>>> FilterByPackageMemberSubscriptionKienThse193042(int packageId)
+    {
+        return await _context.MemberSubscriptionKienThse193042s
+            .Where(t => packageId == 0 || t.MembershipPackageKienThse193042id == packageId)
+            .ToListAsync();
     }
 }
 

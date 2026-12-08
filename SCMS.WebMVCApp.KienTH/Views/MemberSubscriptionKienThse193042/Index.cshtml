@@ -14,6 +14,22 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
+<form asp-action="Filter" method="get" class="row g-2 align-items-center mb-3">
+    <div class="col-auto">
+        <label for="packageId" class="col-form-label">Membership Package:</label>
+    </div>
+    <div class="col-auto">
+        <select id="packageId" name="packageId" class="form-select"
+                asp-items="ViewBag.PackageFilter" onchange="this.form.submit()">
+            <option value="">-- All --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a asp-action="Index" class="btn btn-secondary">Clear</a>
+    </div>
+</form>
 <table class="table">
     <thead>
         <tr>

@@ -28,6 +28,9 @@ namespace SCMS.WebMVCApp.KienTH.Controllers
         //}
         public async Task<IActionResult> Index()
         {
+            // Nap dropdown filter goi tap
+            await LoadPackageFilter(null);
+
             using (var httpClient = new HttpClient())
             {
                 using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042"))
@@ -39,6 +42,51 @@ namespace SCMS.WebMVCApp.KienTH.Controllers
                             PropertyNameCaseInsensitive = true 
                         });
                     return View(memberSubscriptionKienThse193042);
+                }
+            }
+        }
+
+        // GET: MemberSubscriptionKienThse193042/Filter?packageId=2
+        // Filter danh sach theo goi tap (dropdown)
+        public async Task<IActionResult> Filter(int? packageId)
+        {
+            if (packageId == null || packageId == 0)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            // Nap dropdown filter, giu lai goi dang chon
+            await LoadPackageFilter(packageId);
+
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/filter-by-package/" + packageId.ToString()))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    var memberSubscriptionKienThse193042 = JsonSerializer.Deserialize<List<MemberSubscriptionKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    return View("Index", memberSubscriptionKienThse193042);
+                }
+            }
+        }
+
+        // Lay danh sach goi tap tu API de do vao dropdown filter
+        private async Task LoadPackageFilter(int? selectedPackageId)
+        {
+            using (var httpClient = new HttpClient())
+            {
+                using (var response = await httpClient.GetAsync(WEB_API_URL + "MemberSubscriptionKienThse193042/MembershipPackageKienThse193042s"))
+                {
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    var membershipPackageKienThse193042 = JsonSerializer.Deserialize<List<MembershipPackageKienThse193042>>(apiResponse,
+                        new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+                    ViewData["PackageFilter"] = new SelectList(membershipPackageKienThse193042, "MembershipPackageKienThse193042id", "PackageName", selectedPackageId);
                 }
             }
         }
